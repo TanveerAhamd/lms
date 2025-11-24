@@ -1,0 +1,3715 @@
+{
+	"info": {
+		"_postman_id": "b4d608f6-c441-40a2-83f4-6770eb937772",
+		"name": "LMS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "36186315"
+	},
+	"item": [
+		{
+			"name": "User Model Routes",
+			"item": [
+				{
+					"name": "Testing ...",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}testing",
+							"host": [
+								"{{baseurl}}testing"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login With google => /",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register A User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\" : \"admin\",\r\n    \"lastname\" : \"Tanveer\",\r\n    \"user_image\" : \"\",\r\n    \"email\" : \"admin8@gmail.com\",\r\n    \"mobile\" : \"0\",\r\n    \"password\" : \"admin7\",\r\n    \"roles\" : \"admin\",\r\n    \"profession\" : \"Developer\",\r\n    \"isblocked\" : false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}user/register",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login A User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\" : \"admin@gmail.com\",\r\n    \"password\" : \"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}user/login",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All User",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\" : \"abc@gmail.com\",\r\n    \"password\" : \"123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}user/all-users",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"all-users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\" : \"Admin Profile\",\r\n    \"lastname\" : \"Ahmad\",\r\n    \"user_image\" : \"\",\r\n    \"email\" : \"admin@gmail.com\",\r\n    \"mobile\" : \"03000695646\",\r\n    \"password\" : \"12345678\",\r\n    \"roles\" : \"admin\",\r\n    \"profession\" : \"Developer\",\r\n    \"isblocked\" : true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}user/update-profile",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"update-profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get single User by id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\" : \"abc@gmail.com\",\r\n    \"password\" : \"123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}user/666d6f1eb8e43b68b7b15b83",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"666d6f1eb8e43b68b7b15b83"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delet User by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\" : \"abc@gmail.com\",\r\n    \"password\" : \"123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}user/666af0a9ad618615e41abb7d",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"666af0a9ad618615e41abb7d"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "block A User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}user/block/666d6f1eb8e43b68b7b15b83",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"block",
+								"666d6f1eb8e43b68b7b15b83"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "unblock A User",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}user/unblock/666af3399b184ba970a35637",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"unblock",
+								"666af3399b184ba970a35637"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Password",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"password\" : \"admin1\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}user/update-password",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"update-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forgot Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\" : \"test@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}user/forgot-password",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"forgot-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Password After getting token",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"password\" : \"newPassword\"\r\n}\r\n\r\n\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}user/reset-password/76b258d716a45235ec98509b3dd8224f51dee45b7163c53b40363e3eafd09087",
+							"host": [
+								"{{baseurl}}user"
+							],
+							"path": [
+								"reset-password",
+								"76b258d716a45235ec98509b3dd8224f51dee45b7163c53b40363e3eafd09087"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tutorial Category Model",
+			"item": [
+				{
+					"name": "Create Tutorial Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"HTML\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}tutorial-category/post",
+							"host": [
+								"{{baseurl}}tutorial-category"
+							],
+							"path": [
+								"post"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Tutorial Category",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"HTML\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}tutorial-category/",
+							"host": [
+								"{{baseurl}}tutorial-category"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Tutorial Category by ID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"HTML\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}tutorial-category/6674098ac77bab4b71913512",
+							"host": [
+								"{{baseurl}}tutorial-category"
+							],
+							"path": [
+								"6674098ac77bab4b71913512"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Tutorial Category by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"CSS\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}tutorial-category/6674098ac77bab4b71913512",
+							"host": [
+								"{{baseurl}}tutorial-category"
+							],
+							"path": [
+								"6674098ac77bab4b71913512"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteTutorial Category by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"HTML\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}tutorial-category/666b04707342708823c56dcc",
+							"host": [
+								"{{baseurl}}tutorial-category"
+							],
+							"path": [
+								"666b04707342708823c56dcc"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tutorial Model",
+			"item": [
+				{
+					"name": "Create A Tutorial",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"Chapter 2\",\r\n    \"content\" : \"helo from introduction page of chapter 1\",\r\n    \"tutorialCategory\" : \"CSS\",\r\n    \"keyWords\" : [\"C\",\"S\",\"S\"],\r\n    \"topicName\" : \"introduction to tutorial about CSS chapter1\",\r\n    \"tutorialCategorySlug\" : \"css\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}tutorial/create",
+							"host": [
+								"{{baseurl}}tutorial"
+							],
+							"path": [
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Tutorial",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"introduction\",\r\n    \"content\": \"helo from introduction page\",\r\n    \"tutorialCategory\": \"js\",\r\n    \"keyWords\": [\r\n        \"a\",\r\n        \"b\",\r\n        \"c\"\r\n    ],\r\n    \"topicName\": \"introduction to tutorial about js\",\r\n    \"tutorialCategorySlug\": \"html\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}tutorial/html/introduction",
+							"host": [
+								"{{baseurl}}tutorial"
+							],
+							"path": [
+								"html",
+								"introduction"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update tutorial",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"introduction2\",\r\n    \"content\" : \"helo from introduction page of css2 \",\r\n    \"tutorialCategory\" : \"html\",\r\n    \"keyWords\" : [\"C\",\"S\",\"c\"],\r\n    \"topicName\" : \"introduction to tutorial about CS intro\",\r\n    \"tutorialCategorySlug\" : \"css\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}tutorial/667e1d5f0ca5750de27725c9",
+							"host": [
+								"{{baseurl}}tutorial"
+							],
+							"path": [
+								"667e1d5f0ca5750de27725c9"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Gell All Tutorials",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}tutorial",
+							"host": [
+								"{{baseurl}}tutorial"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Tutorial",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}tutorial/667e1f730ca5750de27725f7",
+							"host": [
+								"{{baseurl}}tutorial"
+							],
+							"path": [
+								"667e1f730ca5750de27725f7"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "NewsLetter",
+			"item": [
+				{
+					"name": "Subscribe To NewsLetter",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\" : \"mtanveerulhassan2@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}newsletter",
+							"host": [
+								"{{baseurl}}newsletter"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unsubscribe to NewsLetter",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}newsletter/667e54a357fba480ebe6b052",
+							"host": [
+								"{{baseurl}}newsletter"
+							],
+							"path": [
+								"667e54a357fba480ebe6b052"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Review Model",
+			"item": [
+				{
+					"name": "Post Review",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"comment\" : \"good job\",\r\n    \"color\" : \"gold\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}review",
+							"host": [
+								"{{baseurl}}review"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Reviews",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}review",
+							"host": [
+								"{{baseurl}}review"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Review",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}review/667e9d01e5ab33cac1a20a81",
+							"host": [
+								"{{baseurl}}review"
+							],
+							"path": [
+								"667e9d01e5ab33cac1a20a81"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Review",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}review/667e96496fc35d09fea4f103",
+							"host": [
+								"{{baseurl}}review"
+							],
+							"path": [
+								"667e96496fc35d09fea4f103"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Review",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"isApproved\" : \"true\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}review/667e9d01e5ab33cac1a20a81",
+							"host": [
+								"{{baseurl}}review"
+							],
+							"path": [
+								"667e9d01e5ab33cac1a20a81"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Contact Model",
+			"item": [
+				{
+					"name": "Post Enquiry",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"comment\" : \"Helo from zahra\",\r\n    \"name\" : \"Batool\",\r\n    \"email\" : \"mtan@gmail.com\",\r\n    \"mobile\" : \"7987987\",\r\n    \"profession\" : \"Web-Development\",\r\n    \"subject\" : \"MERN STACTK\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}contact",
+							"host": [
+								"{{baseurl}}contact"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Enquiry",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}review",
+							"host": [
+								"{{baseurl}}review"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Enquiry",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}contact/667ebc174ecc6d0b2d536354",
+							"host": [
+								"{{baseurl}}contact"
+							],
+							"path": [
+								"667ebc174ecc6d0b2d536354"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Enquiry",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\" : \"true\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}contact/667eb9644ecc6d0b2d536350",
+							"host": [
+								"{{baseurl}}contact"
+							],
+							"path": [
+								"667eb9644ecc6d0b2d536350"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Enquiry",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}contact/667ebc174ecc6d0b2d536354",
+							"host": [
+								"{{baseurl}}contact"
+							],
+							"path": [
+								"667ebc174ecc6d0b2d536354"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Video Model",
+			"item": [
+				{
+					"name": "Post Video",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"Helo from batool\",\r\n    \"description\" : \"Batool\",\r\n    \"video_url\" : \"mtan@gmail.com\",\r\n    \"keywords\" : [\"v\",\"i\"]\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}video",
+							"host": [
+								"{{baseurl}}video"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Video",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}video",
+							"host": [
+								"{{baseurl}}video"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Video",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}video/helo-from-zahra",
+							"host": [
+								"{{baseurl}}video"
+							],
+							"path": [
+								"helo-from-zahra"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Video",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"Helo from khan\",\r\n    \"description\" : \"Batool\",\r\n    \"video_url\" : \"mtan@gmail.com\",\r\n    \"keywords\" : [\"v\",\"i\",\"d\"],\r\n    \"thumb\" : \"program to war gya\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}video/667f7b9ef0f116a6cabb1c63",
+							"host": [
+								"{{baseurl}}video"
+							],
+							"path": [
+								"667f7b9ef0f116a6cabb1c63"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Video",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}video/667f7b9ef0f116a6cabb1c63",
+							"host": [
+								"{{baseurl}}video"
+							],
+							"path": [
+								"667f7b9ef0f116a6cabb1c63"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Video Category Model",
+			"item": [
+				{
+					"name": "Post Video Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"Helo from batool\",\r\n    \"description\" : \"Batool\",\r\n    \"video_url\" : \"mtan@gmail.com\",\r\n    \"keywords\" : [\"v\",\"i\"]\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}video/category",
+							"host": [
+								"{{baseurl}}video"
+							],
+							"path": [
+								"category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Video Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}video/category/all",
+							"host": [
+								"{{baseurl}}video"
+							],
+							"path": [
+								"category",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Video",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}video/category/helo-from",
+							"host": [
+								"{{baseurl}}video"
+							],
+							"path": [
+								"category",
+								"helo-from"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Video",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"Helo from khan\",\r\n    \"description\" : \"Batool\",\r\n    \"video_url\" : \"mtan@gmail.com\",\r\n    \"keywords\" : [\"v\",\"i\",\"d\"],\r\n    \"thumb\" : \"program to war gya\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}video/category/668012dac1cdfb28dbaf707d",
+							"host": [
+								"{{baseurl}}video"
+							],
+							"path": [
+								"category",
+								"668012dac1cdfb28dbaf707d"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Video",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}video/category/668012dac1cdfb28dbaf707d",
+							"host": [
+								"{{baseurl}}video"
+							],
+							"path": [
+								"category",
+								"668012dac1cdfb28dbaf707d"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Doc Model",
+			"item": [
+				{
+					"name": "Post Doc",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"documentaion\",\r\n    \"type\" : \"notes\",\r\n    \"category\" : \"abc\",\r\n    \"author\" : \"Tanveer\",\r\n    \"keyword\" : [\"N\",\"O\",\"T\",\"E\",\"S\"],\r\n    \"content\" : \"Content about notes\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}doc",
+							"host": [
+								"{{baseurl}}doc"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Doc",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}doc",
+							"host": [
+								"{{baseurl}}doc"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Doc",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}doc/667fa13de81eda54bfbf33c8",
+							"host": [
+								"{{baseurl}}doc"
+							],
+							"path": [
+								"667fa13de81eda54bfbf33c8"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Doc",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"updated Doc\",\r\n    \"type\" : \"notes\",\r\n    \"author\" : \"Tanveer\",\r\n    \"keywords\" : [\"N\",\"O\",\"T\",\"E\",\"S\"],\r\n    \"content\" : \"Content about notes\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}doc/667fa13de81eda54bfbf33c8",
+							"host": [
+								"{{baseurl}}doc"
+							],
+							"path": [
+								"667fa13de81eda54bfbf33c8"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Doc",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}doc/667fa13de81eda54bfbf33c8",
+							"host": [
+								"{{baseurl}}doc"
+							],
+							"path": [
+								"667fa13de81eda54bfbf33c8"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Doc Category Model",
+			"item": [
+				{
+					"name": "Post DocCategory",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"documentaion\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}doc/category",
+							"host": [
+								"{{baseurl}}doc"
+							],
+							"path": [
+								"category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All DocCategories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}doc/category/all",
+							"host": [
+								"{{baseurl}}doc"
+							],
+							"path": [
+								"category",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A DocCategory",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}doc/category/667fe8d8f9c7d476a046796f",
+							"host": [
+								"{{baseurl}}doc"
+							],
+							"path": [
+								"category",
+								"667fe8d8f9c7d476a046796f"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A DocCategory",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"updated docCategory\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}doc/category/667fe8d8f9c7d476a046796f",
+							"host": [
+								"{{baseurl}}doc"
+							],
+							"path": [
+								"category",
+								"667fe8d8f9c7d476a046796f"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Doc Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}doc/category/667fe8d8f9c7d476a046796f",
+							"host": [
+								"{{baseurl}}doc"
+							],
+							"path": [
+								"category",
+								"667fe8d8f9c7d476a046796f"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Blog Model",
+			"item": [
+				{
+					"name": "Post Blog",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"documentaion\",\r\n    \"description\" : \"notes\",\r\n    \"category\" : \"abc\",\r\n    \"author\" : \"Tanveer\",\r\n    \"keywords\" : [\"N\",\"O\",\"T\",\"E\",\"S\"],\r\n    \"content\" : \"Content about notes\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}blog",
+							"host": [
+								"{{baseurl}}blog"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Blogs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}blog",
+							"host": [
+								"{{baseurl}}blog"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Doc",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}blog/documentaion",
+							"host": [
+								"{{baseurl}}blog"
+							],
+							"path": [
+								"documentaion"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Blog",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"updated Doc\",\r\n    \"type\" : \"notes\",\r\n    \"author\" : \"Tanveer\",\r\n    \"keywords\" : [\"N\",\"O\",\"T\",\"E\",\"S\"],\r\n    \"content\" : \"Content about notes\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}blog/66800bc227d485b8a193b76d",
+							"host": [
+								"{{baseurl}}blog"
+							],
+							"path": [
+								"66800bc227d485b8a193b76d"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Doc",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}blog/66800bc227d485b8a193b76d",
+							"host": [
+								"{{baseurl}}blog"
+							],
+							"path": [
+								"66800bc227d485b8a193b76d"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Blog Category Model",
+			"item": [
+				{
+					"name": "Post Blog Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"last-try\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}blog/category",
+							"host": [
+								"{{baseurl}}blog"
+							],
+							"path": [
+								"category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Blog Categories",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}blog/category/all",
+							"host": [
+								"{{baseurl}}blog"
+							],
+							"path": [
+								"category",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Blog Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}blog/category/funny",
+							"host": [
+								"{{baseurl}}blog"
+							],
+							"path": [
+								"category",
+								"funny"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Blog Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"second blog Category\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}blog/category/668006ddeffbc7f08c9cd10d",
+							"host": [
+								"{{baseurl}}blog"
+							],
+							"path": [
+								"category",
+								"668006ddeffbc7f08c9cd10d"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Blog Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}blog/category/667fff1dfd68b78d3682e311",
+							"host": [
+								"{{baseurl}}blog"
+							],
+							"path": [
+								"category",
+								"667fff1dfd68b78d3682e311"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Course Category Model",
+			"item": [
+				{
+					"name": "Post Course Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"course1 Category\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}course/category",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Course Categories",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}course/category/all",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"category",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Course Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}course/category/course-category",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"category",
+								"course-category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Course Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"second course Category\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}course/category/66855f060ffef95512eeb859",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"category",
+								"66855f060ffef95512eeb859"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Course Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}course/category/66855f060ffef95512eeb859",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"category",
+								"66855f060ffef95512eeb859"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Course Model",
+			"item": [
+				{
+					"name": "Post Course",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"css course 2\",\r\n    \"description\" : \"anything\",\r\n    \"price\" : 500,\r\n    \"category\" : \"css\",\r\n    \"totalRatings\" : \"4\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}course",
+							"host": [
+								"{{baseurl}}course"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Course",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}course/all",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Course",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}course/course1 category",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"course1 category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Course",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"updated Course\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}course/6685f8a9838e825d43f59e10",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"6685f8a9838e825d43f59e10"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Course",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}course/6685f8a9838e825d43f59e10",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"6685f8a9838e825d43f59e10"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Particular Instructor Courses",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}course/instructor/all-courses",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"instructor",
+								"all-courses"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check Enrollment",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}course/check-enrollment/668656b4214a01a8a56f177f",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"check-enrollment",
+								"668656b4214a01a8a56f177f"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check Free Enrollment",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}course/free-enrollment/668656b4214a01a8a56f177f",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"free-enrollment",
+								"668656b4214a01a8a56f177f"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Lesson Model",
+			"item": [
+				{
+					"name": "Post Lesson",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"intro to js \",\r\n    \"video\" : \"video lesson \"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}course/lesson/668656b4214a01a8a56f177f",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"lesson",
+								"668656b4214a01a8a56f177f"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Lesson",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}course/lesson/668656f3214a01a8a56f1784",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"lesson",
+								"668656f3214a01a8a56f1784"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All CourseLessons",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}course/lesson/all/6686563c214a01a8a56f1775",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"lesson",
+								"all",
+								"6686563c214a01a8a56f1775"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Lesson",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}course/lesson/668656b4214a01a8a56f177f/6686b9b5e51a304391242b09",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"lesson",
+								"668656b4214a01a8a56f177f",
+								"6686b9b5e51a304391242b09"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Course",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"updated lesson\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}course/updateLesson/668656f3214a01a8a56f1784",
+							"host": [
+								"{{baseurl}}course"
+							],
+							"path": [
+								"updateLesson",
+								"668656f3214a01a8a56f1784"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Work With Us Model",
+			"item": [
+				{
+					"name": "Post WWU Detail",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\" : \"Work-With-Us-Detail\",\r\n    \"email\" : \"work@gmail.com\",\r\n    \"mobile\" : \"work@gmail.com\",\r\n    \"resume\" : \"a\",\r\n    \"profession\" : \"abc\",\r\n    \"currentjob\" : \"instructor\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}work",
+							"host": [
+								"{{baseurl}}work"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A WWU Detail by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}work/668dd3c05863fc3637db9c2c",
+							"host": [
+								"{{baseurl}}work"
+							],
+							"path": [
+								"668dd3c05863fc3637db9c2c"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get ALL WWU Detail",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}work?resume=a",
+							"host": [
+								"{{baseurl}}work"
+							],
+							"query": [
+								{
+									"key": "resume",
+									"value": "a"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete WWU Detail",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}work/668ddc6e359aa57abba560aa",
+							"host": [
+								"{{baseurl}}work"
+							],
+							"path": [
+								"668ddc6e359aa57abba560aa"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update WWU Detail",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"updated Work-With-Us-Detail\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}work/668ddc6e359aa57abba560aa",
+							"host": [
+								"{{baseurl}}work"
+							],
+							"path": [
+								"668ddc6e359aa57abba560aa"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Project Category Model",
+			"item": [
+				{
+					"name": "Post Project Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"Project Category\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}project/category",
+							"host": [
+								"{{baseurl}}project"
+							],
+							"path": [
+								"category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Project Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"second course Category\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}project/category/668f733952784cf612160a71",
+							"host": [
+								"{{baseurl}}project"
+							],
+							"path": [
+								"category",
+								"668f733952784cf612160a71"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Project Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}project/category/668f733952784cf612160a71",
+							"host": [
+								"{{baseurl}}project"
+							],
+							"path": [
+								"category",
+								"668f733952784cf612160a71"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Project Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}project/category/project-cat",
+							"host": [
+								"{{baseurl}}project"
+							],
+							"path": [
+								"category",
+								"project-cat"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Project Categories",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}project/category/all",
+							"host": [
+								"{{baseurl}}project"
+							],
+							"path": [
+								"category",
+								"all"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Project Model",
+			"item": [
+				{
+					"name": "Post Project",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"Project Category\",\r\n    \"price\" : 485,\r\n    \"desc\" : \"description for intelises\",\r\n    \"category\" : \"html\"\r\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}project",
+							"host": [
+								"{{baseurl}}project"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Project",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"supdate data in Project\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}project/668f94b3898b59d6e352bd3e",
+							"host": [
+								"{{baseurl}}project"
+							],
+							"path": [
+								"668f94b3898b59d6e352bd3e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Project Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}project/668f94b3898b59d6e352bd3e",
+							"host": [
+								"{{baseurl}}project"
+							],
+							"path": [
+								"668f94b3898b59d6e352bd3e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Project Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}project/project-category",
+							"host": [
+								"{{baseurl}}project"
+							],
+							"path": [
+								"project-category"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Project Categories",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}project/all",
+							"host": [
+								"{{baseurl}}project"
+							],
+							"path": [
+								"all"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Book Session Model",
+			"item": [
+				{
+					"name": "Post Book Session",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\" : \"Project Category\",\r\n    \"email\" : \"email@gmail.com\",\r\n    \"mobile\" : \"03000003\",\r\n    \"subject\" : \"html\",\r\n    \"desc\" : \"session description\",\r\n    \"timeslot\" : \"3pm\"\r\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}book-session",
+							"host": [
+								"{{baseurl}}book-session"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update A Book Session",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\" : \"supdate data in Project\",\r\n    \"status\" : \"Rejected\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}book-session/668f9bcf248b0485866671a5",
+							"host": [
+								"{{baseurl}}book-session"
+							],
+							"path": [
+								"668f9bcf248b0485866671a5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Book Session",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}book-session/668f9bcf248b0485866671a5",
+							"host": [
+								"{{baseurl}}book-session"
+							],
+							"path": [
+								"668f9bcf248b0485866671a5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A Book Session",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}book-session/668faa08248b0485866671b0",
+							"host": [
+								"{{baseurl}}book-session"
+							],
+							"path": [
+								"668faa08248b0485866671b0"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Book Session",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}project/all",
+							"host": [
+								"{{baseurl}}project"
+							],
+							"path": [
+								"all"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Qna Tag Model",
+			"item": [
+				{
+					"name": "Create QNA Tag",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"title\" : \"how to\",\r\n\"desc\" : \"how can i learn\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/tag",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"tag"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update QNA Tag",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"title\" : \"how to download my file updated\",\r\n\"desc\" : \"how can i learn\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/tag/6695e7a27e2173d6b4537f29",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"tag",
+								"6695e7a27e2173d6b4537f29"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get A QNA Tag",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"title\" : \"how to download my file\",\r\n\"description\" : \"how can i learn\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/tag/how-to-download-my-file-updated",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"tag",
+								"how-to-download-my-file-updated"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All QNA Tags",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"title\" : \"how to download my file\",\r\n\"description\" : \"how can i learn\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/tag",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"tag"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A QNA Tag",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"title\" : \"how to download my file\",\r\n\"description\" : \"how can i learn\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/tag/6695e7a27e2173d6b4537f29",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"tag",
+								"6695e7a27e2173d6b4537f29"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Qna Model",
+			"item": [
+				{
+					"name": "Post Qna",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"title\" : \"how to download my file\",\r\n\"description\" : \"how can i learn\",\r\n\"tags\" : [ \"6695ec277e2173d6b4537f34\",\"6695ec377e2173d6b4537f3a\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/post",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"post"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Question",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"title\" : \"how to download my file\",\r\n\"description\" : \"how can i learn\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/post/how-to-download-my-file",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"post",
+								"how-to-download-my-file"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Question",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"title\" : \"how to download my file\",\r\n\"description\" : \"how can i learn\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/post",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"post"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete A Question",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"title\" : \"how to download my file\",\r\n\"description\" : \"how can i learn\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/post/66955367cb84578b3ee0ecd3/66955367cb84578b3ee0ecd1/null",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"post",
+								"66955367cb84578b3ee0ecd3",
+								"66955367cb84578b3ee0ecd1",
+								"null"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Question",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"title\" : \"how to download my file updated\",\r\n\"description\" : \"how can i learn\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/post/6695b9e5e29a8ebe4f0484f5",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"post",
+								"6695b9e5e29a8ebe4f0484f5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Post Answer",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"description\" : \"helo to resolver\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/post/answer/6695b9e5e29a8ebe4f0484f7",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"post",
+								"answer",
+								"6695b9e5e29a8ebe4f0484f7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Answer",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"description\" : \"updated answer\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/post/answer/6695c24a8371187bda433b03",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"post",
+								"answer",
+								"6695c24a8371187bda433b03"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Comment",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"comment\" : \"so beautifull\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/post/comment/6695b9e5e29a8ebe4f0484f5",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"post",
+								"comment",
+								"6695b9e5e29a8ebe4f0484f5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{BearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"comment\" : \"so beautifull\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}qna/post/comment/delete/6695b9e5e29a8ebe4f0484f5/66960eb820fec4f61bf5686c",
+							"host": [
+								"{{baseurl}}qna"
+							],
+							"path": [
+								"post",
+								"comment",
+								"delete",
+								"6695b9e5e29a8ebe4f0484f5",
+								"66960eb820fec4f61bf5686c"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
